@@ -5,7 +5,9 @@ To-Do:
 - Let user choose music: DONE
 - Add catalogue: DONE
 - Make user click on catalogue for playMusic(): DONE
-- Make a Style Catalogue: 
+- GIT: DONE
+- Make a Style Catalogue: DONE
+- Make songcatalogue Json: DONE
+- Make <p> correspond with music: DONE
 - Add option to loop: 
 - Styling: 
-- Make songcatalogue Json: 

@@ -1,8 +1,14 @@
 const { contextBridge, ipcRenderer } = require("electron");
 
-console.log("preload loaded");
-
 contextBridge.exposeInMainWorld("catalogue", {
-    readSongs: () => ipcRenderer.invoke("get-catalogue"),
-    addSong: (songName) => ipcRenderer.invoke("add-song", songName)
+
+    readSongs: () =>
+        ipcRenderer.invoke("get-catalogue"),
+
+    selectSong: () =>
+        ipcRenderer.invoke("select-song"),
+
+    saveSong: (filePath, fileName) =>
+        ipcRenderer.invoke("save-song", filePath, fileName)
+
 });

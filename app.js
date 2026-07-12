@@ -12,39 +12,40 @@ async function loadCatalogue() {
 
     catalogueDiv.innerHTML = "";
 
-    songs.split("\n").forEach(songName => {
-        if (!songName.trim()) return;
+    songs.forEach(songData => {
 
         const songElement = document.createElement("p");
 
-        songElement.textContent = songName;
-        songElement.addEventListener('click', playMusic)
+        songElement.textContent = songData.title;
+
+        songElement.addEventListener("click", () => {
+            playMusic(songData);
+        });
 
         catalogueDiv.appendChild(songElement);
     });
 }
 
-var myFancyFunction = function() {
-    alert('you clicked me');
-};
-
 loadCatalogue();
 
-selectedSong.addEventListener("change", function () {
-    const file = this.files[0];
+selectedSong.addEventListener("click", async () => {
 
-    if (file) {
-        selectedFileName = file.name;
+    const filePath = await window.catalogue.selectSong();
 
-        const fileUrl = URL.createObjectURL(file);
+    if (!filePath) return;
 
-        song = new Audio(fileUrl);
-        song.volume = volumeSlider.value / 100;
 
-        console.log("Audio created:", song);
+    const fileName = filePath.split("\\").pop();
 
-        addToCatalogue();
-    }
+
+    await window.catalogue.saveSong(
+        filePath,
+        fileName
+    );
+
+
+    await loadCatalogue();
+
 });
 
 volumeSlider.addEventListener("input", function () {
@@ -53,11 +54,15 @@ volumeSlider.addEventListener("input", function () {
     song.volume = this.value / 100;
 });
 
-function playMusic() {
-    if (!song) {
-        console.log("No song selected");
-        return;
+function playMusic(songData) {
+
+    if (song) {
+        song.pause();
     }
+
+    song = new Audio("file:///" + songData.file.replace(/\\/g, "/"));
+
+    song.volume = volumeSlider.value / 100;
 
     song.play()
         .then(() => {
