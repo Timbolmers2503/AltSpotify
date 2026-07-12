@@ -1,0 +1,11 @@
+@keyframes h1-ani {
+    0% {transform: translateY(0rem);}
+    50% {transform: translateY(0.2rem);}
+    100% {transform: translateY(0rem);}
+}
+
+@keyframes innerDiv-ani {
+    0% {transform: translateY(0rem);}
+    50% {transform: translateY(-0.5rem);}
+    100% {transform: translateY(0rem);}
+}

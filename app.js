@@ -14,6 +14,7 @@ async function loadCatalogue() {
 
     songs.forEach(songData => {
         const innerDiv = document.createElement("div");
+        innerDiv.id = "innerDiv"
 
         const songElement = document.createElement("p");
         const inputAlbum = document.createElement("input");

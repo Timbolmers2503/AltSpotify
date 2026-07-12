@@ -1,11 +1,28 @@
+@import url(../styling/animations.css);
+
 @font-face {
     font-family: main-font;
-    src: url('font/Daydream\ DEMO.otf');
+    src: url('../font/Daydream\ DEMO.otf');
 }
 
 body {
     font-family: main-font;
     background-color: rgba(17, 47, 158, 0.3);
+}
+
+h1 {
+    background-color: antiquewhite;
+    padding: 0.5rem;
+    display: flexbox;
+    justify-self: center;
+    align-self: center;
+    border: black solid 5px;
+    border-radius: 20px;
+    animation: infinite 5s h1-ani;
+}
+
+#innerDiv:hover {
+    
 }
 
 p {
@@ -17,6 +34,10 @@ p {
     border: solid black 2px;
     border-radius: 1rem;
     margin: 10px;
+}
+
+p:hover {
+    animation: 1s innerDiv-ani;
 }
 
 #songCatalogue {
