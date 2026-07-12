@@ -13,16 +13,32 @@ async function loadCatalogue() {
     catalogueDiv.innerHTML = "";
 
     songs.forEach(songData => {
+        const innerDiv = document.createElement("div");
 
         const songElement = document.createElement("p");
+        const inputAlbum = document.createElement("input");
+        const albumElement = document.createElement("img");
 
         songElement.textContent = songData.title;
+
+        inputAlbum.type = "file";
+        albumElement.src = inputAlbum.value.toString();
+
+        inputAlbum.addEventListener("change", () => {
+            const file = inputAlbum.files[0];
+            if (file) {
+                albumElement.src = URL.createObjectURL(file);
+            }
+        })
 
         songElement.addEventListener("click", () => {
             playMusic(songData);
         });
+        catalogueDiv.appendChild(innerDiv);
 
-        catalogueDiv.appendChild(songElement);
+        innerDiv.appendChild(albumElement);
+        innerDiv.appendChild(songElement);
+        innerDiv.appendChild(inputAlbum);
     });
 }
 
@@ -37,10 +53,9 @@ selectedSong.addEventListener("click", async () => {
 
     const fileName = filePath.split("\\").pop();
 
-
     await window.catalogue.saveSong(
         filePath,
-        fileName
+        fileName,
     );
 
 
