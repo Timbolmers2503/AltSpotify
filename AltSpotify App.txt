@@ -1,0 +1,11 @@
+AltSpotify App
+
+To-Do:
+- Play and Stop music-file: DONE
+- Let user choose music: DONE
+- Add catalogue: DONE
+- Make user click on catalogue for playMusic(): DONE
+- Make a Style Catalogue: 
+- Add option to loop: 
+- Styling: 
+- Make songcatalogue Json: 
