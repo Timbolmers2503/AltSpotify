@@ -1,6 +1,7 @@
 let isPlaying = false;
 let song = null;
 let selectedFileName = "";
+let looping = false;
 
 const selectedSong = document.getElementById("musicInput");
 const volumeSlider = document.getElementById("volumeSlider");
@@ -31,6 +32,9 @@ async function loadCatalogue() {
         const albumCover = document.createElement("img");
         albumCover.className = "albumCover";
 
+        const loopButton = document.createElement("button");
+        loopButton.textContent = "Loop";  
+
         inputAlbum.addEventListener("change", () => {
             const file = inputAlbum.files[0];
 
@@ -41,6 +45,10 @@ async function loadCatalogue() {
 
         albumElement.addEventListener("click", () => {
             playMusic(songData);
+        });
+
+        loopButton.addEventListener("click", () => {
+            toggleLoop();
         });
 
         albumCover.addEventListener("click", () => {
@@ -55,6 +63,7 @@ async function loadCatalogue() {
         innerDiv.appendChild(albumElement);
         innerDiv.appendChild(albumCover);
         innerDiv.appendChild(inputAlbum);
+        innerDiv.appendChild(loopButton);
 
         catalogueDiv.appendChild(innerDiv);
     });
@@ -97,6 +106,8 @@ function playMusic(songData) {
 
     song.volume = volumeSlider.value / 100;
 
+    song.loop = looping;
+
     song.play()
         .then(() => {
             isPlaying = true;
@@ -112,6 +123,12 @@ function stopMusic() {
     song.pause();
     song.currentTime = 0;
     isPlaying = false;
+}
+
+function toggleLoop() {
+    if (!song) return;
+
+    looping = !looping;
 }
 
 async function addToCatalogue() {
