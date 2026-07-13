@@ -13,4 +13,9 @@ To-Do:
 - Make songcatalogue Json: DONE
 - Make <p> correspond with music: DONE
 - Add option to loop: 
+- Add a Qeue:
 - Styling: 
+- Aardbeien: 
+- Sinaasappel:
+- Zenyatta:
+

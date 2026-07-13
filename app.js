@@ -14,32 +14,49 @@ async function loadCatalogue() {
 
     songs.forEach(songData => {
         const innerDiv = document.createElement("div");
-        innerDiv.id = "innerDiv"
+        innerDiv.className = "innerDiv";
 
-        const songElement = document.createElement("p");
+        const songName = document.createElement("p");
+        songName.className = "songName";
+        songName.textContent = songData.title;
+
         const inputAlbum = document.createElement("input");
-        const albumElement = document.createElement("img");
-
-        songElement.textContent = songData.title;
-
         inputAlbum.type = "file";
-        albumElement.src = inputAlbum.value.toString();
+        inputAlbum.className = "albumInput";
+
+        const albumElement = document.createElement("img");
+        albumElement.className = "diskImage";
+        albumElement.src = "font/content/AlbumGrid.png";
+
+        const albumCover = document.createElement("img");
+        albumCover.className = "albumCover";
 
         inputAlbum.addEventListener("change", () => {
             const file = inputAlbum.files[0];
-            if (file) {
-                albumElement.src = URL.createObjectURL(file);
-            }
-        })
 
-        songElement.addEventListener("click", () => {
+            if (file) {
+                albumCover.src = URL.createObjectURL(file);
+            }
+        });
+
+        albumElement.addEventListener("click", () => {
             playMusic(songData);
         });
-        catalogueDiv.appendChild(innerDiv);
 
+        albumCover.addEventListener("click", () => {
+            playMusic(songData);
+        });
+
+        songName.addEventListener("click", () => {
+            playMusic(songData);
+        });
+
+        innerDiv.appendChild(songName);
         innerDiv.appendChild(albumElement);
-        innerDiv.appendChild(songElement);
+        innerDiv.appendChild(albumCover);
         innerDiv.appendChild(inputAlbum);
+
+        catalogueDiv.appendChild(innerDiv);
     });
 }
 
